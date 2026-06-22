@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>ManelMap - A*</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="card config-card">
+
+            <div class="card-header">
+                <h2>⚙️ Configuração</h2>
+                <p>Defina origem e destino</p>
+            </div>
+
+            <label>CIDADE DE ORIGEM</label>
+            <select id="origem"></select>
+
+            <div class="separator">
+                ↓
+            </div>
+
+            <label>CIDADE DE DESTINO</label>
+            <select id="destino"></select>
+
+            <label>ALGORITMO</label>
+
+            <div class="algorithm-box">
+                A*
+                <span>Ótimo</span>
+            </div>
+
+            <button id="btnCalcular">
+                Calcular Rota
+            </button>
+
+            <button class="secondary">
+                Limpar Seleção
+            </button>
+
+        </div>
+
+        <div class="card result-card">
+
+            <h2>✅ Rota Encontrada</h2>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <small>ORIGEM</small>
+                    <strong id="origemResult">-</strong>
+                </div>
+
+                <div class="info-box">
+                    <small>DESTINO</small>
+                    <strong id="destinoResult">-</strong>
+                </div>
+
+                <div class="info-box">
+                    <small>DISTÂNCIA</small>
+                    <strong id="distancia">-</strong>
+                </div>
+
+                <div class="info-box">
+                    <small>CIDADES</small>
+                    <strong id="qtdCidades">-</strong>
+                </div>
+
+            </div>
+
+            <div class="algorithm-result">
+                <small>ALGORITMO</small>
+                <strong id="algoritmo">
+                    A*
+                </strong>
+            </div>
+
+            <div class="path-section">
+
+                <small>CAMINHO</small>
+
+                <div id="caminhoTags">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="graph-panel">
+
+        <div class="graph-header">
+
+            <div>
+                <h2>Visualização do Grafo</h2>
+                <p>8 nós · 12 arestas · Grafo ponderado</p>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="dot green"></span>
+                    No caminho
+                </div>
+
+                <div class="legend-item">
+                    <span class="line red"></span>
+                    Rota ótima
+                </div>
+
+                <div class="legend-item">
+                    <span class="line gray"></span>
+                    Conexão
+                </div>
+
+            </div>
+
+        </div>
+
+        <section id="graph"></section>
+
+    </main>
+
+</div>
+
+<script src="mock.js"></script>
+<script src="graph.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
